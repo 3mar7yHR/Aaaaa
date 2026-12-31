@@ -12,11 +12,12 @@
 <main class="card" id="card">
 <div class="ornament">✧ ❖ ✧</div>
 <h1 class="name">عيوش</h1>
-<div class="initials" id="initials"><span>A</span><span class="heart">♥</span><span>A</span></div>
-<p class="hint">عندي مفاجأة صغيرة لكِ ✨</p>
+<div class="initials" id="initials"><span>♥</span><span class="heart">A</span><span>♥</span></div>
+<p class="hint"> مفاجأة صغيرة لكِ ✨</p>
 <button id="love" type="button">اضغطي هنا يا عيوش 💗</button>
-<div class="surprise" id="surprise" aria-live="polite"> A❤️<br>اهداء خاص</div>
-<div class="footer">A ♡ A</div>
+<div class="surprise" id="surprise" aria-live="polite">سنة سعيدة 2027 وكل عام وأنتي بخير</div>
+<div class="footer"> ♡ A ♥</div>
+<div class="footer">amar</div>
 </main>
 <script>
 const button=document.getElementById('love');
@@ -39,12 +40,19 @@ function floatHeart(){
  if(reduced.matches)return;
  const p=document.createElement('span');p.className='float';p.textContent=pick();p.style.left=Math.random()*100+'vw';p.style.fontSize=(15+Math.random()*19)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),5100);
 }
+let activated=false;
 button.addEventListener('click',()=>{
+ activated=true;
  document.getElementById('surprise').classList.add('show');
  const rect=button.getBoundingClientRect();burst(rect.left+rect.width/2,rect.top+rect.height/2);
  card.classList.remove('celebrate');initials.classList.remove('active');void card.offsetWidth;card.classList.add('celebrate');initials.classList.add('active');
  button.textContent='مرة ثانية 💞';
  for(let i=0;i<12;i++)setTimeout(floatHeart,i*180);
+});
+// Once activated, every tap or click creates a heart burst at that point.
+document.addEventListener('pointerdown',e=>{
+ if(!activated || e.target.closest('button'))return;
+ burst(e.clientX,e.clientY);
 });
 </script>
 </body>
